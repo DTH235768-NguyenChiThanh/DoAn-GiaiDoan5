@@ -29,11 +29,10 @@ namespace DoAn_GiaiDoan1.Data
         public int ID { get; set; }
         public int HoaDonID { get; set; }
         public int DVID { get; set; }
-        public string TenPhong { get; set; }
-        public string LoaiPhong { get; set; }
         public string TenDV { get; set; }
         public DateTime GioVao { get; set; }
         public DateTime GioRa { get; set; }
         public decimal DonGia { get; set; }
+        public int ThanhTien { get; set; }
     }
 }

@@ -30,6 +30,12 @@
         {
             groupBox2 = new GroupBox();
             dataGridView1 = new DataGridView();
+            IDPhong = new DataGridViewTextBoxColumn();
+            TenPhong = new DataGridViewTextBoxColumn();
+            GiaGio = new DataGridViewTextBoxColumn();
+            TenLoaiPhong = new DataGridViewTextBoxColumn();
+            TrangThai = new DataGridViewTextBoxColumn();
+            HinhAnh = new DataGridViewImageColumn();
             label3 = new Label();
             txtGiaGio = new TextBox();
             label2 = new Label();
@@ -41,8 +47,8 @@
             txtTenPhong = new TextBox();
             label1 = new Label();
             groupBox1 = new GroupBox();
+            btnXuat = new Button();
             btnNhap = new Button();
-            btnTimKiem = new Button();
             btnXoay = new Button();
             btnDoiAnh = new Button();
             btnThemAnh = new Button();
@@ -53,12 +59,6 @@
             rdbTrong = new RadioButton();
             cbLoaiPhong = new ComboBox();
             btnThem = new Button();
-            IDPhong = new DataGridViewTextBoxColumn();
-            TenPhong = new DataGridViewTextBoxColumn();
-            GiaGio = new DataGridViewTextBoxColumn();
-            TenLoaiPhong = new DataGridViewTextBoxColumn();
-            TrangThai = new DataGridViewTextBoxColumn();
-            HinhAnh = new DataGridViewImageColumn();
             groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             groupBox1.SuspendLayout();
@@ -90,6 +90,44 @@
             dataGridView1.Name = "dataGridView1";
             dataGridView1.Size = new Size(961, 224);
             dataGridView1.TabIndex = 1;
+            // 
+            // IDPhong
+            // 
+            IDPhong.DataPropertyName = "ID";
+            IDPhong.HeaderText = "ID";
+            IDPhong.Name = "IDPhong";
+            // 
+            // TenPhong
+            // 
+            TenPhong.DataPropertyName = "TenPhong";
+            TenPhong.HeaderText = "Tên Phòng";
+            TenPhong.Name = "TenPhong";
+            // 
+            // GiaGio
+            // 
+            GiaGio.DataPropertyName = "GiaGio";
+            GiaGio.HeaderText = "Giá Giờ";
+            GiaGio.Name = "GiaGio";
+            // 
+            // TenLoaiPhong
+            // 
+            TenLoaiPhong.DataPropertyName = "TenLoaiPhong";
+            TenLoaiPhong.HeaderText = "Loại Phòng";
+            TenLoaiPhong.Name = "TenLoaiPhong";
+            // 
+            // TrangThai
+            // 
+            TrangThai.DataPropertyName = "TrangThai";
+            TrangThai.HeaderText = "Trạng Thái";
+            TrangThai.Name = "TrangThai";
+            // 
+            // HinhAnh
+            // 
+            HinhAnh.DataPropertyName = "HinhAnh";
+            HinhAnh.HeaderText = "Hình Ảnh";
+            HinhAnh.ImageLayout = DataGridViewImageCellLayout.Stretch;
+            HinhAnh.Name = "HinhAnh";
+            HinhAnh.Resizable = DataGridViewTriState.True;
             // 
             // label3
             // 
@@ -206,8 +244,8 @@
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(btnXuat);
             groupBox1.Controls.Add(btnNhap);
-            groupBox1.Controls.Add(btnTimKiem);
             groupBox1.Controls.Add(btnXoay);
             groupBox1.Controls.Add(btnDoiAnh);
             groupBox1.Controls.Add(btnThemAnh);
@@ -235,27 +273,29 @@
             groupBox1.TabStop = false;
             groupBox1.Text = "Tìm Kiếm Phòng";
             // 
+            // btnXuat
+            // 
+            btnXuat.BackColor = Color.White;
+            btnXuat.Location = new Point(827, 198);
+            btnXuat.Margin = new Padding(4);
+            btnXuat.Name = "btnXuat";
+            btnXuat.Size = new Size(118, 34);
+            btnXuat.TabIndex = 21;
+            btnXuat.Text = "Xuất";
+            btnXuat.UseVisualStyleBackColor = false;
+            btnXuat.Click += btnXuat_Click;
+            // 
             // btnNhap
             // 
             btnNhap.BackColor = Color.White;
-            btnNhap.Location = new Point(789, 198);
+            btnNhap.Location = new Point(668, 198);
             btnNhap.Margin = new Padding(4);
             btnNhap.Name = "btnNhap";
-            btnNhap.Size = new Size(118, 34);
+            btnNhap.Size = new Size(122, 34);
             btnNhap.TabIndex = 20;
             btnNhap.Text = "Nhập";
             btnNhap.UseVisualStyleBackColor = false;
-            // 
-            // btnTimKiem
-            // 
-            btnTimKiem.BackColor = Color.White;
-            btnTimKiem.Location = new Point(630, 198);
-            btnTimKiem.Margin = new Padding(4);
-            btnTimKiem.Name = "btnTimKiem";
-            btnTimKiem.Size = new Size(118, 34);
-            btnTimKiem.TabIndex = 19;
-            btnTimKiem.Text = "Tìm Kiếm";
-            btnTimKiem.UseVisualStyleBackColor = false;
+            btnNhap.Click += btnNhap_Click;
             // 
             // btnXoay
             // 
@@ -365,44 +405,6 @@
             btnThem.UseVisualStyleBackColor = false;
             btnThem.Click += btnThem_Click;
             // 
-            // IDPhong
-            // 
-            IDPhong.DataPropertyName = "ID";
-            IDPhong.HeaderText = "ID";
-            IDPhong.Name = "IDPhong";
-            // 
-            // TenPhong
-            // 
-            TenPhong.DataPropertyName = "TenPhong";
-            TenPhong.HeaderText = "Tên Phòng";
-            TenPhong.Name = "TenPhong";
-            // 
-            // GiaGio
-            // 
-            GiaGio.DataPropertyName = "GiaGio";
-            GiaGio.HeaderText = "Giá Giờ";
-            GiaGio.Name = "GiaGio";
-            // 
-            // TenLoaiPhong
-            // 
-            TenLoaiPhong.DataPropertyName = "TenLoaiPhong";
-            TenLoaiPhong.HeaderText = "Loại Phòng";
-            TenLoaiPhong.Name = "TenLoaiPhong";
-            // 
-            // TrangThai
-            // 
-            TrangThai.DataPropertyName = "TrangThai";
-            TrangThai.HeaderText = "Trạng Thái";
-            TrangThai.Name = "TrangThai";
-            // 
-            // HinhAnh
-            // 
-            HinhAnh.DataPropertyName = "HinhAnh";
-            HinhAnh.HeaderText = "Hình Ảnh";
-            HinhAnh.ImageLayout = DataGridViewImageCellLayout.Stretch;
-            HinhAnh.Name = "HinhAnh";
-            HinhAnh.Resizable = DataGridViewTriState.True;
-            // 
             // frmPhong
             // 
             AutoScaleDimensions = new SizeF(9F, 19F);
@@ -452,12 +454,12 @@
         private Button btnThemAnh;
         private PictureBox picHinhAnh;
         private Button btnNhap;
-        private Button btnTimKiem;
         private DataGridViewTextBoxColumn IDPhong;
         private DataGridViewTextBoxColumn TenPhong;
         private DataGridViewTextBoxColumn GiaGio;
         private DataGridViewTextBoxColumn TenLoaiPhong;
         private DataGridViewTextBoxColumn TrangThai;
         private DataGridViewImageColumn HinhAnh;
+        private Button btnXuat;
     }
 }

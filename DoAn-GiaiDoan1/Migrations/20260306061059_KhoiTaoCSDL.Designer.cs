@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace DoAn_GiaiDoan1.Migrations
 {
     [DbContext(typeof(QLQKOKDbContext))]
-    [Migration("20260301133304_KhoiTaoCSDL")]
+    [Migration("20260306061059_KhoiTaoCSDL")]
     partial class KhoiTaoCSDL
     {
         /// <inheritdoc />

@@ -29,6 +29,8 @@
         private void InitializeComponent()
         {
             groupBox1 = new GroupBox();
+            btnNhap = new Button();
+            btnXuat = new Button();
             txtSDTKH = new TextBox();
             label2 = new Label();
             btnSua = new Button();
@@ -51,6 +53,8 @@
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(btnNhap);
+            groupBox1.Controls.Add(btnXuat);
             groupBox1.Controls.Add(txtSDTKH);
             groupBox1.Controls.Add(label2);
             groupBox1.Controls.Add(btnSua);
@@ -71,6 +75,30 @@
             groupBox1.TabStop = false;
             groupBox1.Text = "Tìm Kiếm Khách Hàng";
             groupBox1.Enter += groupBox1_Enter;
+            // 
+            // btnNhap
+            // 
+            btnNhap.BackColor = Color.White;
+            btnNhap.Location = new Point(621, 173);
+            btnNhap.Margin = new Padding(4);
+            btnNhap.Name = "btnNhap";
+            btnNhap.Size = new Size(134, 30);
+            btnNhap.TabIndex = 11;
+            btnNhap.Text = "Nhập";
+            btnNhap.UseVisualStyleBackColor = false;
+            btnNhap.Click += btnNhap_Click;
+            // 
+            // btnXuat
+            // 
+            btnXuat.BackColor = Color.White;
+            btnXuat.Location = new Point(788, 173);
+            btnXuat.Margin = new Padding(4);
+            btnXuat.Name = "btnXuat";
+            btnXuat.Size = new Size(134, 30);
+            btnXuat.TabIndex = 10;
+            btnXuat.Text = "Xuất";
+            btnXuat.UseVisualStyleBackColor = false;
+            btnXuat.Click += btnXuat_Click;
             // 
             // txtSDTKH
             // 
@@ -94,10 +122,10 @@
             // btnSua
             // 
             btnSua.BackColor = Color.White;
-            btnSua.Location = new Point(621, 82);
+            btnSua.Location = new Point(621, 70);
             btnSua.Margin = new Padding(4);
             btnSua.Name = "btnSua";
-            btnSua.Size = new Size(134, 48);
+            btnSua.Size = new Size(134, 30);
             btnSua.TabIndex = 7;
             btnSua.Text = "Sửa";
             btnSua.UseVisualStyleBackColor = false;
@@ -106,10 +134,10 @@
             // btnHuy
             // 
             btnHuy.BackColor = Color.White;
-            btnHuy.Location = new Point(788, 82);
+            btnHuy.Location = new Point(788, 70);
             btnHuy.Margin = new Padding(4);
             btnHuy.Name = "btnHuy";
-            btnHuy.Size = new Size(134, 48);
+            btnHuy.Size = new Size(134, 30);
             btnHuy.TabIndex = 6;
             btnHuy.Text = "Huỷ bỏ";
             btnHuy.UseVisualStyleBackColor = false;
@@ -118,10 +146,10 @@
             // btnThoat
             // 
             btnThoat.BackColor = Color.White;
-            btnThoat.Location = new Point(788, 151);
+            btnThoat.Location = new Point(788, 122);
             btnThoat.Margin = new Padding(4);
             btnThoat.Name = "btnThoat";
-            btnThoat.Size = new Size(134, 48);
+            btnThoat.Size = new Size(134, 30);
             btnThoat.TabIndex = 5;
             btnThoat.Text = "Thoát";
             btnThoat.UseVisualStyleBackColor = false;
@@ -131,10 +159,10 @@
             // 
             btnLuu.BackColor = Color.Khaki;
             btnLuu.ForeColor = Color.Red;
-            btnLuu.Location = new Point(621, 151);
+            btnLuu.Location = new Point(621, 122);
             btnLuu.Margin = new Padding(4);
             btnLuu.Name = "btnLuu";
-            btnLuu.Size = new Size(134, 48);
+            btnLuu.Size = new Size(134, 30);
             btnLuu.TabIndex = 4;
             btnLuu.Text = "Lưu";
             btnLuu.UseVisualStyleBackColor = false;
@@ -147,7 +175,7 @@
             btnXoa.Location = new Point(788, 19);
             btnXoa.Margin = new Padding(4);
             btnXoa.Name = "btnXoa";
-            btnXoa.Size = new Size(134, 48);
+            btnXoa.Size = new Size(134, 30);
             btnXoa.TabIndex = 3;
             btnXoa.Text = "Xoá";
             btnXoa.UseVisualStyleBackColor = false;
@@ -159,7 +187,7 @@
             btnThem.Location = new Point(621, 19);
             btnThem.Margin = new Padding(4);
             btnThem.Name = "btnThem";
-            btnThem.Size = new Size(134, 48);
+            btnThem.Size = new Size(134, 30);
             btnThem.TabIndex = 2;
             btnThem.Text = "Thêm";
             btnThem.UseVisualStyleBackColor = false;
@@ -266,5 +294,7 @@
         private DataGridViewTextBoxColumn ID;
         private DataGridViewTextBoxColumn TenKH;
         private DataGridViewTextBoxColumn SDT;
+        private Button btnNhap;
+        private Button btnXuat;
     }
 }

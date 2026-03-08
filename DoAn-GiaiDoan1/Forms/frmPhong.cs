@@ -1,4 +1,5 @@
-﻿using DoAn_GiaiDoan1.Data;
+﻿using ClosedXML.Excel;
+using DoAn_GiaiDoan1.Data;
 using QuanLyBanHang.Data;
 using System;
 using System.Collections.Generic;
@@ -146,8 +147,8 @@ namespace DoAn_GiaiDoan1.Forms
 
 
             List<DanhSachPhong> p = new List<DanhSachPhong>();
-            
-            p = context.Phong.Select(r=> new DanhSachPhong
+
+            p = context.Phong.Select(r => new DanhSachPhong
             {
                 ID = r.ID,
                 TenPhong = r.TenPhong,
@@ -164,18 +165,18 @@ namespace DoAn_GiaiDoan1.Forms
 
             BindingSource bindingSource = new BindingSource();
             bindingSource.DataSource = p;
-           
+
             txtTenPhong.DataBindings.Clear();
-            txtTenPhong.DataBindings.Add("Text",bindingSource, "TenPhong", false, DataSourceUpdateMode.Never);
+            txtTenPhong.DataBindings.Add("Text", bindingSource, "TenPhong", false, DataSourceUpdateMode.Never);
             txtGiaGio.DataBindings.Clear();
             txtGiaGio.DataBindings.Add("Text", bindingSource, "GiaGio", true, DataSourceUpdateMode.Never);
             cbLoaiPhong.DataBindings.Clear();
             cbLoaiPhong.DataBindings.Add("SelectedValue", bindingSource, "LoaiPhongID", false, DataSourceUpdateMode.Never);
-           
-            
+
+
             picHinhAnh.DataBindings.Clear();
 
-            Binding hinhAnh = new Binding("ImageLocation", bindingSource, "HinhAnh",false, DataSourceUpdateMode.Never);
+            Binding hinhAnh = new Binding("ImageLocation", bindingSource, "HinhAnh", false, DataSourceUpdateMode.Never);
 
             hinhAnh.Format += (s, e) =>
             {
@@ -193,9 +194,9 @@ namespace DoAn_GiaiDoan1.Forms
                 }
             };
 
-            picHinhAnh.DataBindings.Add(hinhAnh); 
-           
-           
+            picHinhAnh.DataBindings.Add(hinhAnh);
+
+
             //picHinhAnh.DataBindings.Add("Image", bindingSource, "HinhAnh");
             dataGridView1.DataSource = bindingSource;
         }
@@ -222,37 +223,37 @@ namespace DoAn_GiaiDoan1.Forms
             }
         }
 
-       /*rivate void dataGridView_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
-        {
+        /*rivate void dataGridView_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+         {
 
-            /* if (dataGridView1.Columns[e.ColumnIndex].Name == "HinhAnh")
+             /* if (dataGridView1.Columns[e.ColumnIndex].Name == "HinhAnh")
+              {
+                  Image image = Image.FromFile(Path.Combine(imagesFolder, e.Value.ToString()));
+                  image = new Bitmap(image, 24, 24);
+                  e.Value = image;
+              }
+             if (dataGridView1.Columns[e.ColumnIndex].Name == "HinhAnh")
              {
-                 Image image = Image.FromFile(Path.Combine(imagesFolder, e.Value.ToString()));
-                 image = new Bitmap(image, 24, 24);
-                 e.Value = image;
+                 if (e.Value != null)
+                 {
+                     string fullPath = Path.Combine(imagesFolder, e.Value.ToString());
+
+                     if (File.Exists(fullPath))
+                     {
+                         Image image = Image.FromFile(fullPath);
+                         image = new Bitmap(image, 24, 24);
+                         e.Value = image;
+                     }
+                     else
+                     {
+                         e.Value = null;
+                     }
+                 }
              }
-            if (dataGridView1.Columns[e.ColumnIndex].Name == "HinhAnh")
-            {
-                if (e.Value != null)
-                {
-                    string fullPath = Path.Combine(imagesFolder, e.Value.ToString());
-
-                    if (File.Exists(fullPath))
-                    {
-                        Image image = Image.FromFile(fullPath);
-                        image = new Bitmap(image, 24, 24);
-                        e.Value = image;
-                    }
-                    else
-                    {
-                        e.Value = null;
-                    }
-                }
-            }
 
 
-        }*/
-       
+         }*/
+
 
         private void btnDoiAnh_Click(object sender, EventArgs e)
         {
@@ -273,9 +274,105 @@ namespace DoAn_GiaiDoan1.Forms
                 p.HinhAnh = fileName.GenerateSlug() + ext;
                 context.Phong.Update(p);
                 context.SaveChanges();
-                frmPhong_Load_1(sender, e); 
+                frmPhong_Load_1(sender, e);
                 picHinhAnh.ImageLocation = fileSavePath;
 
+            }
+        }
+
+        private void btnNhap_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog openFileDialog = new OpenFileDialog();
+            openFileDialog.Title = "Nhập dữ liệu từ tập tin Excel";
+            openFileDialog.Filter = "Tập tin Excel|*.xls;*.xlsx";
+            openFileDialog.Multiselect = false;
+            if (openFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    DataTable table = new DataTable();
+                    using (XLWorkbook workbook = new XLWorkbook(openFileDialog.FileName))
+                    {
+                        IXLWorksheet worksheet = workbook.Worksheet(1);
+                        bool firstRow = true;
+                        string readRange = "1:1";
+                        foreach (IXLRow row in worksheet.RowsUsed())
+                        {
+
+                            if (firstRow)
+                            {
+                                readRange = string.Format("{0}:{1}", 1, row.LastCellUsed().Address.ColumnNumber);
+                                foreach (IXLCell cell in row.Cells(readRange))
+                                    table.Columns.Add(cell.Value.ToString());
+                                firstRow = false;
+                            }
+                            else
+                            {
+                                table.Rows.Add();
+                                int cellIndex = 0;
+                                foreach (IXLCell cell in row.Cells(readRange))
+                                {
+                                    table.Rows[table.Rows.Count - 1][cellIndex] = cell.Value.ToString();
+                                    cellIndex++;
+                                }
+                            }
+                        }
+                        if (table.Rows.Count > 0)
+                        {
+                            foreach (DataRow r in table.Rows)
+                            {
+                                Phong p = new Phong();
+                                p.TenPhong = r["TenPhong"].ToString();
+                                context.Phong.Add(p);
+                            }
+                            context.SaveChanges();
+                            MessageBox.Show("Đã nhập thành công " + table.Rows.Count + " dòng.", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            frmPhong_Load_1(sender, e);
+                        }
+                        if (firstRow)
+                            MessageBox.Show("Tập tin Excel rỗng.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                }
+            }
+        }
+
+        private void btnXuat_Click(object sender, EventArgs e)
+        {
+            SaveFileDialog saveFileDialog = new SaveFileDialog();
+            saveFileDialog.Title = "Xuất dữ liệu ra tập tin Excel";
+            saveFileDialog.Filter = "Tập tin Excel|*.xls;*.xlsx";
+            saveFileDialog.FileName = "Phong_" + DateTime.Now.ToShortDateString().Replace("/", "_") + ".xlsx";
+            if (saveFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    DataTable table = new DataTable();
+                    table.Columns.AddRange(new DataColumn[2] {
+                        new DataColumn("ID", typeof(int)),
+                        new DataColumn("TenPhong", typeof(string))
+                    });
+                    var phong = context.Phong.ToList();
+                    if (phong != null)
+                    {
+                        foreach (var p in phong)
+                            table.Rows.Add(p.ID, p.TenPhong);
+                    }
+                    using (XLWorkbook wb = new XLWorkbook())
+                    {
+                        var sheet = wb.Worksheets.Add(table, "Phong");
+                        sheet.Columns().AdjustToContents();
+                        wb.SaveAs(saveFileDialog.FileName);
+                        MessageBox.Show("Đã xuất dữ liệu ra tập tin Excel thành công.", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                }
             }
         }
     }
